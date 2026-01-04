@@ -1,0 +1,24 @@
+# Rust 构建产物 (非常大，必须忽略)
+/target/
+
+# pgrx 生成的临时文件
+**/*.so
+**/*.rilib
+**/*.dylib
+**/*.dll
+
+# 本地 pgrx 环境配置 (每个人机器可能不同)
+/.pgrx/
+
+# 我们下载的 LibTorch C++ 库 (几百兆，不要上传，应该由脚本下载)
+libtorch/
+libtorch_env/
+*.zip
+
+# IDE 配置
+.vscode/
+.idea/
+*.swp
+
+# 操作系统文件
+.DS_Store

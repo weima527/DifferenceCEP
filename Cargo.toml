@@ -1,0 +1,32 @@
+[package]
+name = "diffCEP"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[[bin]]
+name = "pgrx_embed_diffCEP"
+path = "./src/bin/pgrx_embed.rs"
+
+[features]
+default = ["pg14"]
+pg14 = ["pgrx/pg14", "pgrx-tests/pg14"]
+pg15 = ["pgrx/pg15", "pgrx-tests/pg15"]
+pg_test = []
+
+[dependencies]
+pgrx = "=0.16.1"
+tch = "0.14"
+
+[dev-dependencies]
+pgrx-tests = "=0.16.1"
+
+[profile.dev]
+opt-level =0 
+debug = true
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
